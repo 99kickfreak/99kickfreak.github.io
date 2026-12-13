@@ -26,7 +26,7 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <body>
 <header>99KICKFREAK<span>.</span></header>
 <main>
-<h1>Secure checkout</h1>
+<h1>Test checkout</h1>
 <p class="notice">TEST MODE: Sample details only. No real payments or orders.</p>
 <form id="orderForm">
 <section>
@@ -46,21 +46,7 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 </section>
 <section>
 <h2>Order summary</h2>
-<label>Collection</label>
-<select id="category">
-<option value="1199">Simple shoes</option>
-<option value="1799">Premium shoes</option>
-</select>
-<label>UK size</label>
-<select id="size">
-<option>6</option>
-<option>7</option>
-<option>8</option>
-<option>9</option>
-<option>10</option>
-</select>
-<label>Quantity</label>
-<input id="qty" type="number" min="1" max="10" value="1" required>
+<div id="items"></div><p><a href="index.html">Return to shop</a></p>
 <div class="line">
 <span>Subtotal</span>
 <strong id="subtotal">₹1,199</strong>
@@ -81,27 +67,23 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 </main>
 <footer>© 2026 99KICKFREAK. All rights reserved.</footer>
 <script>
-const category=document.getElementById("category");
-const qty=document.getElementById("qty");
 const money=n=>"₹"+n.toLocaleString("en-IN");
-
-function updateTotal(){
-const total=Number(category.value)*Number(qty.value);
+let items=[];try{const data=JSON.parse(sessionStorage.getItem("99kickfreak-test-cart")||"[]");if(Array.isArray(data))items=data.filter(p=>p&&["Simple","Premium"].includes(p.type)&&Number.isSafeInteger(p.qty)&&p.qty>0&&["6","7","8","9","10"].includes(String(p.size)));}catch(e){}
+const price=p=>p.type==="Premium"?1799:1199;
+const total=items.reduce((n,p)=>n+price(p)*p.qty,0);
+const list=document.getElementById("items");
+for(const p of items){const row=document.createElement("div");row.className="line";const desc=document.createElement("div");desc.textContent=p.name+" · "+(p.colour||"Standard")+" · UK "+p.size+" · Qty "+p.qty;const amount=document.createElement("strong");amount.textContent=money(price(p)*p.qty);row.append(desc,amount);list.append(row);}
+if(!items.length)list.textContent="Your bag is empty. Return to the shop to select shoes.";
 document.getElementById("subtotal").textContent=money(total);
 document.getElementById("total").textContent=money(total);
 document.getElementById("pay").textContent="Simulate payment — "+money(total);
-document.getElementById("result").textContent="";
-}
-
-category.addEventListener("change",updateTotal);
-qty.addEventListener("input",updateTotal);
-
+document.getElementById("pay").disabled=!items.length;
 document.getElementById("orderForm").addEventListener("submit",function(e){
 e.preventDefault();
+if(!items.length)return;
 document.getElementById("result").textContent="Test successful! No money charged and no real order placed.";
 });
 
-updateTotal();
 </script>
 </body>
 </html>
