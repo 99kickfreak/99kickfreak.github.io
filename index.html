@@ -55,14 +55,7 @@ $("search").addEventListener("input",render);
 $("grid").addEventListener("click",e=>{let w=e.target.closest("[data-wa]");if(w){let p=products.find(x=>x.id===w.dataset.wa);if(!p)return;let size=$("size-"+p.id).value;if(!size){toast("Please select a UK shoe size first.");$("size-"+p.id).focus();return;}let msg=`Hi 99KICKFREAK! I would like to order: ${p.name} (${p.type}), ${p.colours.length?"Colour "+p.colours[Number($("colour-"+p.id).value)].name+", ":""}UK size ${size}, for ${money(p.price)}. Please share the next steps.`;window.open("https://wa.me/919326622707?text="+encodeURIComponent(msg),"_blank","noopener");return;}let b=e.target.closest("[data-add]");if(!b)return;let p=products.find(x=>x.id===b.dataset.add);let size=$("size-"+p.id).value;if(!size){toast("Choose a UK size first");return;}let colour=p.colours.length?p.colours[Number($("colour-"+p.id).value)].name:"";let id=JSON.stringify([p.id,size,colour]);cart[id]=(cart[id]||0)+1;updateCart();toast("Added to your bag")});
 $("cartLines").addEventListener("click",e=>{let b=e.target.closest("[data-qty]");if(!b)return;let id=b.dataset.qty;cart[id]=(cart[id]||0)+ +b.dataset.d;if(cart[id]<=0)delete cart[id];updateCart()});
 $("openCart").addEventListener("click",openCart);$("closeCart").addEventListener("click",closeCart);$("backdrop").addEventListener("click",closeCart);
-$("checkout").addEventListener("click",()=>{   const items=Object.entries(cart).flatMap(([key,qty])=>{     const [id,size,colour]=JSON.parse(key);     const p=products.find(x=>x.id===id);     return p?[{p,size,colour,qty}]:[];   });   if(!items.length){toast("Your bag is empty");return;}   const total=items.reduce((sum,x)=>sum+x.p.price*x.qty,0);   const message="Hi 99KICKFREAK! I would like to order:
-
-"+items.map(x=>`${x.p.name} | ${x.colour} | UK ${x.size} | Qty ${x.qty} | ${money(x.p.price*x.qty)}`).join("
-")+"
-
-Subtotal: "+money(total)+"
-Please confirm availability and delivery charges.";   const link=document.querySelector("[data-wa]");   if(!link)return;   navigator.clipboard.writeText(message).then(()=>toast("Order copied. Use the product WhatsApp button and paste your order.")).catch(()=>toast("Could not copy order.")); });
-async function loadProducts(){
+$("checkout").addEventListener("click",()=>toast("Please use the WhatsApp order button on your chosen shoe."));async function loadProducts(){
  const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
  if(error){$("grid").textContent="Could not load products. Please refresh.";return false;}
  products=data.map(p=>({id:p.id,name:p.name,type:p.category,price:p.price,image:p.image_url,colours:Array.isArray(p.colours)?p.colours.filter(v=>v&&typeof v.name==="string"&&typeof v.image==="string"):[]}));
