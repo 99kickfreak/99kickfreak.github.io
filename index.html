@@ -99,6 +99,28 @@ $("uploadForm").addEventListener("submit",async e=>{
  e.target.reset();$("variants").replaceChildren();addVariant();const loaded=await loadProducts();toast(loaded?"Shoe published!":"Shoe saved. Refresh to view.");
  }catch(error){if(!saved&&paths.length)await db.storage.from("shoe-images").remove(paths);toast(error.message||"Upload failed");}finally{button.disabled=false;}
 });
-loadProducts();updateCart();
+loadProducts();updateCart();const testBtn = document.createElement("button");
+testBtn.textContent = "Save Test Order";
+testBtn.style.padding = "15px";
+document.getElementById("add-shoes").appendChild(testBtn);
+
+testBtn.onclick = async () => {
+  if (!owner) {
+    alert("Owner login required");
+    return;
+  }
+
+  const { data, error } = await db.functions.invoke(
+    "checkout-test",
+    {
+      body: {
+        category: "premium",
+        quantity: 2
+      }
+    }
+  );
+
+  alert(error ? error.message : JSON.stringify(data));
+};
 </script>
 </body></html>
