@@ -325,6 +325,22 @@ button:disabled{opacity:.45;cursor:not-allowed}
   color:white;
 }
 
+.buy{
+  width:100%;
+  border:1px solid var(--lime);
+  background:var(--lime);
+  color:#151515;
+  padding:12px;
+  margin-top:7px;
+  font-size:11px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+.buy:hover:not(:disabled){
+  background:#c5ef40;
+}
+
 .stock-text{
   font-size:11px;
   min-height:16px;
@@ -686,7 +702,7 @@ WELCOME TO 99KICKFREAK · STEP UP YOUR STYLE
 </a>
 
 <nav class="nav">
-<a href="#shop">Shop all</a>
+<a href="#shop" data-category="All">Shop all</a>
 <a href="#shop" data-category="Simple">Simple shoes</a>
 <a href="#shop" data-category="Premium">Premium shoes</a>
 <a href="#add-shoes">Manage products</a>
@@ -792,7 +808,9 @@ aria-label="Search shoes">
 
 </div>
 
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid">
+<div class="empty">Loading shoes...</div>
+</div>
 
 </section>
 
@@ -811,12 +829,14 @@ manage stock and control product visibility.
 
 <div class="field">
 <label for="ownerEmail">Owner email</label>
-<input id="ownerEmail" type="email" required>
+<input id="ownerEmail" type="email"
+autocomplete="username" required>
 </div>
 
 <div class="field">
 <label for="ownerPassword">Password</label>
-<input id="ownerPassword" type="password" required>
+<input id="ownerPassword" type="password"
+autocomplete="current-password" required>
 </div>
 
 <button class="upload">Owner login</button>
@@ -878,7 +898,7 @@ maxlength="100" placeholder="e.g. Urban Crest Mid">
 <p>
 Enter the actual number of pairs available.
 Enter 0 for sold out.
-Blank quantities mean stock has not been counted.
+Blank quantities are unavailable for checkout until configured.
 </p>
 
 <div class="inventory-stats">
@@ -903,6 +923,12 @@ Blank quantities mean stock has not been counted.
 <button class="upload" id="refreshInventory">
 Refresh products
 </button>
+
+<a href="/checkout-preview/admin.html"
+class="upload"
+style="display:inline-block;text-decoration:none">
+Manage test orders
+</a>
 
 <div class="inventory-message"
 id="inventoryMessage" role="status"></div>
@@ -962,12 +988,12 @@ aria-label="Shopping bag">
 <strong>FREE</strong>
 </div>
 
-<button class="checkout" id="checkout">
-Order enquiry
+<button class="checkout" id="checkout" disabled>
+Proceed to Checkout
 </button>
 
 <div class="fine">
-Online payment is not yet enabled.
+Test checkout · Owner access only · No real charges
 </div>
 
 </div>
@@ -986,6 +1012,8 @@ const db = supabase.createClient(
 
 const OWNER = "da7ec534-cba5-4714-b0e1-0d48ddb38f72";
 
+const CHECKOUT_URL = "/checkout-preview/checkout.html";
+
 const SIZES = ["6","7","8","9","10"];
 
 const EXTENSIONS = {
@@ -999,6 +1027,7 @@ let products=[];
 let cart={};
 let filter="All";
 let busy=false;
+let checkingOut=false;
 let toastTimer;
 let loadVersion=0;
 
@@ -1045,7 +1074,7 @@ function toast(s){
   clearTimeout(toastTimer);
 
   toastTimer=setTimeout(()=>
-    $("toast").classList.remove("show"),3000
+    $("toast").classList.remove("show"),3500
   );
 
 }
@@ -1122,6 +1151,10 @@ function getStock(p,colour,size){
     return null;
   }
 
+  if(!Object.prototype.hasOwnProperty.call(
+    colourStock,size
+  ))return null;
+
   const value=colourStock[size];
 
   return Number.isSafeInteger(value)&&value>=0
@@ -1140,7 +1173,9 @@ function available(p,colour,size){
     return false;
   }
 
-  return getStock(p,colour,size)!==0;
+  const stock=getStock(p,colour,size);
+
+  return stock!==null&&stock>0;
 
 }
 
@@ -1249,12 +1284,10 @@ function render(){
     Add to bag +
     </button>
 
-    <button class="add"
-    id="wa-${p.id}"
-    data-wa="${p.id}"
-    style="margin-top:7px;background:#d7ff57;
-    border-color:#d7ff57;color:#151515">
-    Enquire on WhatsApp ↗
+    <button class="buy"
+    id="buy-${p.id}"
+    data-buy="${p.id}">
+    Buy Now ↗
     </button>
 
     </article>
@@ -1290,11 +1323,16 @@ function updateSizes(p){
     const stock=getStock(p,colour.name,size);
 
     const option=new Option(
-      "UK "+size+(stock===0?" — Sold out":""),
+      "UK "+size+
+      (stock===0
+        ?" — Sold out"
+        :stock===null
+          ?" — Unavailable"
+          :""),
       size
     );
 
-    option.disabled=stock===0;
+    option.disabled=stock===null||stock===0;
 
     select.append(option);
 
@@ -1306,15 +1344,15 @@ function updateSizes(p){
 
   }
 
-  const allSold=SIZES.every(size=>
-    getStock(p,colour.name,size)===0
+  const noneAvailable=SIZES.every(size=>
+    !available(p,colour.name,size)
   );
 
-  select.disabled=allSold;
+  select.disabled=noneAvailable;
 
-  $("add-"+p.id).disabled=allSold;
+  $("add-"+p.id).disabled=noneAvailable;
 
-  $("wa-"+p.id).disabled=allSold;
+  $("buy-"+p.id).disabled=noneAvailable;
 
   updateStockText(p);
 
@@ -1338,6 +1376,14 @@ function updateStockText(p){
 
   }
 
+  if(SIZES.every(s=>!available(p,colour.name,s))){
+
+    text.textContent="Currently unavailable";
+    text.style.color="#62665c";
+    return;
+
+  }
+
   if(!size){
 
     text.textContent="Select your size";
@@ -1349,7 +1395,7 @@ function updateStockText(p){
   const stock=getStock(p,colour.name,size);
 
   text.textContent=stock===null
-    ?"Availability to be confirmed"
+    ?"Currently unavailable"
     :stock===0
       ?"Sold out"
       :stock<=3
@@ -1383,11 +1429,7 @@ function updateCart(){
 
     const stock=getStock(p,colour,size);
 
-    if(stock!==null){
-
-      cart[key]=Math.min(cart[key],stock);
-
-    }
+    cart[key]=Math.min(cart[key],stock,20);
 
     if(cart[key]<=0){
 
@@ -1446,7 +1488,8 @@ function updateCart(){
     )
   );
 
-  $("checkout").disabled=!entries.length;
+  $("checkout").disabled=
+    !entries.length||checkingOut;
 
 }
 
@@ -1537,11 +1580,11 @@ $("grid").addEventListener("change",e=>{
 
 $("grid").addEventListener("click",e=>{
 
-  const button=e.target.closest("[data-add],[data-wa]");
+  const button=e.target.closest("[data-add],[data-buy]");
 
-  if(!button)return;
+  if(!button||checkingOut)return;
 
-  const id=button.dataset.add||button.dataset.wa;
+  const id=button.dataset.add||button.dataset.buy;
 
   const p=products.find(x=>x.id===id);
 
@@ -1565,32 +1608,30 @@ $("grid").addEventListener("click",e=>{
 
   }
 
-  if(button.dataset.wa){
+  const key=JSON.stringify([p.id,size,colour]);
 
-    const msg=
-      `Hi 99KICKFREAK! Is ${p.name}, ${colour}, `+
-      `UK size ${size}, priced at ${money(p.price)}, available?`;
+  const stock=getStock(p,colour,size);
 
-    window.open(
-      "https://wa.me/919326622707?text="+
-      encodeURIComponent(msg),
-      "_blank",
-      "noopener,noreferrer"
-    );
+  if(button.dataset.buy){
+
+    proceedToCheckout({[key]:1});
 
     return;
 
   }
 
-  const key=JSON.stringify([p.id,size,colour]);
-
-  const stock=getStock(p,colour,size);
-
   const next=(cart[key]||0)+1;
 
-  if(next>20||(stock!==null&&next>stock)){
+  if(next>20||next>stock){
 
     toast("Maximum available quantity reached.");
+    return;
+
+  }
+
+  if(!cart[key]&&Object.keys(cart).length>=20){
+
+    toast("Maximum 20 different cart entries allowed.");
     return;
 
   }
@@ -1607,7 +1648,7 @@ $("cartLines").addEventListener("click",e=>{
 
   const b=e.target.closest("[data-qty]");
 
-  if(!b)return;
+  if(!b||checkingOut)return;
 
   const key=b.dataset.qty;
 
@@ -1621,7 +1662,7 @@ $("cartLines").addEventListener("click",e=>{
 
   const stock=getStock(p,colour,size);
 
-  if(next>20||(stock!==null&&next>stock)){
+  if(next>20||stock===null||next>stock){
 
     toast("Maximum available quantity reached.");
     return;
@@ -1648,9 +1689,175 @@ $("closeCart").addEventListener("click",closeCart);
 
 $("backdrop").addEventListener("click",closeCart);
 
+async function proceedToCheckout(selectedCart=cart){
+
+  if(checkingOut)return;
+
+  checkingOut=true;
+
+  $("checkout").disabled=true;
+
+  $("checkout").textContent="Opening checkout...";
+
+  try{
+
+    await requireOwner();
+
+    const entries=Object.entries(selectedCart);
+
+    if(!entries.length){
+
+      throw new Error("Your bag is empty.");
+
+    }
+
+    if(entries.length>20){
+
+      throw new Error("Maximum 20 cart entries allowed.");
+
+    }
+
+    const ids=[...new Set(
+      entries.map(([key])=>JSON.parse(key)[0])
+    )];
+
+    const {data,error}=await db
+
+      .from("products")
+
+      .select(
+        "id,name,category,price,image_url,colours,stock,is_active"
+      )
+
+      .in("id",ids);
+
+    if(error){
+
+      throw new Error("Unable to verify stock. Please try again.");
+
+    }
+
+    const freshProducts=new Map(
+
+      (data||[]).map(p=>[p.id,{
+
+        id:p.id,
+
+        name:p.name,
+
+        type:p.category,
+
+        price:p.price,
+
+        image:p.image_url,
+
+        colours:Array.isArray(p.colours)
+          ?p.colours.filter(v=>
+            v&&typeof v.name==="string"&&
+            typeof v.image==="string"
+          )
+          :[],
+
+        stock:p.stock||{},
+
+        active:p.is_active===true
+
+      }])
+
+    );
+
+    const items=[];
+
+    for(const [key,qty] of entries){
+
+      const [id,size,colour]=JSON.parse(key);
+
+      const p=freshProducts.get(id);
+
+      if(!p||!available(p,colour,size)){
+
+        throw new Error(
+          "A selected product or size is unavailable."
+        );
+
+      }
+
+      if(
+
+        !Number.isInteger(qty)||
+
+        qty<1||
+
+        qty>20||
+
+        qty>getStock(p,colour,size)
+
+      ){
+
+        throw new Error(
+          "Insufficient stock for "+p.name
+        );
+
+      }
+
+      const variant=getColours(p).find(
+        c=>c.name===colour
+      );
+
+      items.push({
+
+        id:p.id,
+
+        name:p.name,
+
+        type:p.type,
+
+        colour,
+
+        size,
+
+        qty,
+
+        image:variant?.image||p.image
+
+      });
+
+    }
+
+    sessionStorage.setItem(
+
+      "99kickfreak-test-cart",
+
+      JSON.stringify(items)
+
+    );
+
+    window.location.href=CHECKOUT_URL;
+
+  }catch(error){
+
+    toast(
+      error.message==="Owner login required."
+        ?"Test checkout requires owner login."
+        :error.message||"Unable to open checkout."
+    );
+
+  }finally{
+
+    checkingOut=false;
+
+    $("checkout").textContent="Proceed to Checkout";
+
+    $("checkout").disabled=
+      Object.keys(cart).length===0;
+
+  }
+
+}
+
 $("checkout").addEventListener("click",()=>{
 
-  toast("Use the WhatsApp enquiry button on your chosen shoe.");
+  proceedToCheckout(cart);
 
 });
 
@@ -1659,8 +1866,11 @@ async function loadProducts(){
   const version=++loadVersion;
 
   const {data,error}=await db
+
     .from("products")
+
     .select("*")
+
     .order("created_at",{ascending:false});
 
   if(version!==loadVersion)return false;
@@ -1679,12 +1889,16 @@ async function loadProducts(){
   products=(data||[]).map(p=>({
 
     id:p.id,
+
     name:p.name,
+
     type:p.category,
+
     price:p.price,
+
     image:p.image_url,
 
-    active:p.is_active!==false,
+    active:p.is_active===true,
 
     stock:p.stock&&typeof p.stock==="object"
       ?p.stock:{},
@@ -1780,9 +1994,9 @@ $("loginForm").addEventListener("submit",async e=>{
 
 $("logout").onclick=async()=>{
 
-  if(busy){
+  if(busy||checkingOut){
 
-    toast("Please wait until saving is complete.");
+    toast("Please wait until the operation is complete.");
     return;
 
   }
@@ -1798,6 +2012,10 @@ $("logout").onclick=async()=>{
 
   setOwner(null);
 
+  sessionStorage.removeItem("99kickfreak-test-cart");
+
+  sessionStorage.removeItem("99kickfreak-checkout-request");
+
   await loadProducts();
 
   toast("Logged out");
@@ -1806,9 +2024,15 @@ $("logout").onclick=async()=>{
 
 db.auth.onAuthStateChange((event,session)=>{
 
-  setOwner(session);
+  const nextOwner=session?.user?.id===OWNER;
 
-  setTimeout(()=>loadProducts(),0);
+  if(nextOwner!==owner||event==="INITIAL_SESSION"){
+
+    setOwner(session);
+
+    setTimeout(()=>loadProducts(),0);
+
+  }
 
 });
 
@@ -1834,7 +2058,9 @@ async function uploadImage(file,paths){
     EXTENSIONS[file.type];
 
   const {error}=await db.storage
+
     .from("shoe-images")
+
     .upload(path,file,{contentType:file.type});
 
   if(error)throw error;
@@ -1842,7 +2068,9 @@ async function uploadImage(file,paths){
   paths.push(path);
 
   return db.storage
+
     .from("shoe-images")
+
     .getPublicUrl(path).data.publicUrl;
 
 }
@@ -1854,6 +2082,7 @@ function addVariant(name=""){
   row.style.marginBottom="8px";
 
   row.innerHTML=`
+
     <input class="variant-name"
     placeholder="Colour name" required maxlength="40">
 
@@ -1865,6 +2094,7 @@ function addVariant(name=""){
     <button type="button" class="remove">
     Remove
     </button>
+
   `;
 
   row.querySelector("input").value=name;
@@ -1969,7 +2199,7 @@ $("uploadForm").addEventListener("submit",async e=>{
     const loaded=await loadProducts();
 
     toast(loaded
-      ?"Shoe published!"
+      ?"Shoe published! Set stock in inventory."
       :"Shoe saved. Refresh to view."
     );
 
@@ -2175,7 +2405,11 @@ function renderInventory(){
 
     }
 
-    const save=element("button","Save changes","save-button");
+    const save=element(
+      "button",
+      "Save changes",
+      "save-button"
+    );
 
     save.type="submit";
 
@@ -2291,7 +2525,9 @@ function renderInventory(){
         }
 
         const {data,error}=await db
+
           .from("products")
+
           .update({
 
             name,
@@ -2305,8 +2541,11 @@ function renderInventory(){
             is_active:visibility.value==="true"
 
           })
+
           .eq("id",p.id)
+
           .select("id")
+
           .single();
 
         if(error||!data){
@@ -2334,7 +2573,9 @@ function renderInventory(){
         if(!saved&&paths.length){
 
           await db.storage
+
             .from("shoe-images")
+
             .remove(paths);
 
         }
