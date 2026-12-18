@@ -714,12 +714,12 @@ WELCOME TO 99KICKFREAK · STEP UP YOUR STYLE
 <a href="#shop" data-category="All">Shop all</a>
 <a href="#shop" data-category="Simple">Simple shoes</a>
 <a href="#shop" data-category="Premium">Premium shoes</a>
-<a href="#add-shoes">Manage products</a>
+<a href="#add-shoes" id="manageNav" hidden>Manage products</a>
 </nav>
 
 <div class="header-actions">
 
-<button class="outline"
+<button class="outline" id="manageButton" hidden
 onclick="document.getElementById('add-shoes').scrollIntoView({behavior:'smooth'})">
 Manage shoes
 </button>
@@ -823,7 +823,7 @@ aria-label="Search shoes">
 
 </section>
 
-<section class="admin" id="add-shoes">
+<section class="admin" id="add-shoes" hidden>
 
 <div class="eyebrow dark">STORE OWNER AREA</div>
 
@@ -958,6 +958,7 @@ id="inventoryMessage" role="status"></div>
 </a>
 
 <div class="footer-links">
+<a href="#add-shoes" id="ownerLoginLink">Owner login</a>
 
 <a href="policies.html#privacy">Privacy Policy</a>
 <a href="policies.html#terms">Terms &amp; Conditions</a>
@@ -997,14 +998,14 @@ aria-label="Shopping bag">
 <strong>FREE</strong>
 </div>
 
-<button class="checkout" id="checkout" disabled>
+<button class="checkout" id="checkout" hidden disabled>
 Proceed to Checkout
 </button>
-<button class="checkout" id="whatsappOrder" style="background:#128c4e;color:white;" disabled>
+<button class="checkout" id="whatsappOrder" hidden style="background:#128c4e;color:white;" disabled>
 WhatsApp Order Preview
 </button>
 
-<div class="fine">
+<div class="fine" id="testNotice" hidden>
 Test checkout · Owner access only · No real charges
 </div>
 
@@ -1298,7 +1299,7 @@ function render(){
 
     <button class="buy"
     id="buy-${p.id}"
-    data-buy="${p.id}">
+    data-buy="${p.id}" ${owner ? "" : "hidden"}>
     Buy Now ↗
     </button>
 
@@ -1410,7 +1411,7 @@ function updateStockText(p){
     ?"Currently unavailable"
     :stock===0
       ?"Sold out"
-      :stock<=3
+      :owner&&stock<=3
         ?"Only "+stock+" left"
         :"In stock";
 
@@ -1501,12 +1502,13 @@ function updateCart(){
   );
 
   $("checkout").disabled=
-    !entries.length||checkingOut;
-  $("whatsappOrder").disabled = !entries.length || checkingOut;
+    !owner||!entries.length||checkingOut;
+  $("whatsappOrder").disabled = !owner || !entries.length || checkingOut;
 
 }
 
 $("whatsappOrder").addEventListener("click", () => {
+  if(!owner)return;
   if (checkingOut) return;
   updateCart();
   const lines = [];
@@ -1520,7 +1522,7 @@ $("whatsappOrder").addEventListener("click", () => {
   }
   if (!lines.length) return;
   const message = ["99KICKFREAK - Order Preview", ...lines, "Delivery: FREE", "Total: " + money(total)].join("\n\n");
-  const businessNumber = "919326622707"; const url = "https://wa.me/" + businessNumber   + "?text=" + encodeURIComponent(message);  window.open(url, "_blank", "noopener,noreferrer");
+  alert(message);
 });
 
 function openCart(){
@@ -1720,6 +1722,7 @@ $("closeCart").addEventListener("click",closeCart);
 $("backdrop").addEventListener("click",closeCart);
 
 async function proceedToCheckout(selectedCart=cart){
+  if(!owner)return;
 
   if(checkingOut)return;
 
@@ -1879,7 +1882,7 @@ async function proceedToCheckout(selectedCart=cart){
     $("checkout").textContent="Proceed to Checkout";
 
     $("checkout").disabled=
-      Object.keys(cart).length===0;
+      !owner||Object.keys(cart).length===0;
 
   }
 
@@ -1899,7 +1902,7 @@ async function loadProducts(){
 
     .from("products")
 
-    .select("*")
+    .select("id,name,category,price,image_url,colours,stock,is_active,created_at")
 
     .order("created_at",{ascending:false});
 
@@ -1955,6 +1958,15 @@ async function loadProducts(){
 function setOwner(session){
 
   owner=session?.user?.id===OWNER;
+  $("manageNav").hidden=!owner;
+  $("manageButton").hidden=!owner;
+  $("add-shoes").hidden=!owner;
+  $("checkout").hidden=!owner;
+  $("testNotice").hidden=!owner;
+  $("whatsappOrder").hidden=!owner;
+  $("ownerLoginLink").hidden=owner;
+  render();
+  updateCart();
 
   $("loginForm").style.display=owner?"none":"grid";
 
@@ -1973,6 +1985,12 @@ function setOwner(session){
   }
 
 }
+
+$("ownerLoginLink").addEventListener("click", e=>{
+  e.preventDefault();
+  $("add-shoes").hidden=false;
+  $("add-shoes").scrollIntoView({behavior:"smooth"});
+});
 
 $("loginForm").addEventListener("submit",async e=>{
 
