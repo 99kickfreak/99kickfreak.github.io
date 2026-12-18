@@ -998,15 +998,15 @@ aria-label="Shopping bag">
 <strong>FREE</strong>
 </div>
 
-<button class="checkout" id="checkout" hidden disabled>
+<button class="checkout" id="checkout" disabled>
 Proceed to Checkout
 </button>
-<button class="checkout" id="whatsappOrder" hidden style="background:#128c4e;color:white;" disabled>
+<button class="checkout" id="whatsappOrder" style="background:#128c4e;color:white;" disabled>
 WhatsApp Order Preview
 </button>
 
-<div class="fine" id="testNotice" hidden>
-Test checkout · Owner access only · No real charges
+<div class="fine" id="testNotice">
+Checkout: owner-only test mode · WhatsApp: preview only · No real charges
 </div>
 
 </div>
@@ -1503,12 +1503,11 @@ function updateCart(){
 
   $("checkout").disabled=
     !owner||!entries.length||checkingOut;
-  $("whatsappOrder").disabled = !owner || !entries.length || checkingOut;
+  $("whatsappOrder").disabled = !entries.length || checkingOut;
 
 }
 
 $("whatsappOrder").addEventListener("click", () => {
-  if(!owner)return;
   if (checkingOut) return;
   updateCart();
   const lines = [];
@@ -1961,9 +1960,9 @@ function setOwner(session){
   $("manageNav").hidden=!owner;
   $("manageButton").hidden=!owner;
   $("add-shoes").hidden=!owner;
-  $("checkout").hidden=!owner;
-  $("testNotice").hidden=!owner;
-  $("whatsappOrder").hidden=!owner;
+  $("checkout").hidden=false;
+  $("testNotice").hidden=false;
+  $("whatsappOrder").hidden=false;
   $("ownerLoginLink").hidden=owner;
   render();
   updateCart();
