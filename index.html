@@ -1503,7 +1503,8 @@ function updateCart(){
 
   $("checkout").disabled=
     !entries.length||checkingOut;
-
+$("whatsappOrder").disabled =
+  !entries.length || checkingOut;
 }
 
 function openCart(){
