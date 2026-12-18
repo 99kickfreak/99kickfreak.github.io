@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -727,6 +726,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
  #grid .photo{border-radius:7px}
  #grid .type-label{top:6px;left:6px;padding:5px;font-size:8px}
 }
+/* Coupon controls */
+.coupon-box{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:white}
+.coupon-input-row{display:flex;gap:8px;margin-top:8px}
+.coupon-input-row input{min-width:0;flex:1;padding:10px;border:1px solid var(--line);text-transform:uppercase}
+.coupon-input-row button{background:var(--ink);color:white;border:0;padding:10px;font-weight:bold}
+#couponStatus{font-size:11px;margin-top:8px;overflow-wrap:anywhere}
+.cart-bottom{flex-shrink:0;max-height:65%;overflow:auto}
 </style>
 </head>
 
@@ -1030,6 +1036,15 @@ aria-label="Shopping bag">
 <strong>FREE</strong>
 </div>
 
+<div class="coupon-box">
+<label for="couponCode" class="size-label">HAVE A COUPON?</label>
+<div class="coupon-input-row"><input id="couponCode" maxlength="30" placeholder="Enter coupon code" autocomplete="off"><button id="applyCoupon" type="button" disabled>Apply</button></div>
+<div id="couponStatus" role="status" aria-live="polite"></div>
+<button id="removeCoupon" class="remove" type="button" hidden>Remove coupon</button>
+</div>
+<div class="subtotal" id="discountRow" hidden><span>Discount</span><strong id="couponDiscount"></strong></div>
+<div class="subtotal" style="margin-top:12px"><span>Estimated total</span><strong id="couponTotal">₹0</strong></div>
+<div class="fine" id="couponNote" hidden>Coupon estimate only. Final discount requires confirmation. Online test checkout does not apply coupons.</div>
 <button class="checkout" id="checkout" disabled>
 Proceed to Checkout
 </button>
@@ -1075,8 +1090,47 @@ let busy=false;
 let checkingOut=false;
 let toastTimer;
 let loadVersion=0;
+let couponResult=null, couponRequest=0, couponPending=false, couponSignature="";
+function couponItems(){
+  return Object.entries(cart).map(([key,quantity])=>({id:JSON.parse(key)[0],quantity}));
+}
+function currentCouponSignature(){
+  return JSON.stringify(Object.entries(cart).sort().map(([key,qty])=>[key,qty,products.find(p=>p.id===JSON.parse(key)[0])?.price]));
+}
+function cartSubtotal(){return Object.entries(cart).reduce((sum,[key,qty])=>sum+Number(products.find(p=>p.id===JSON.parse(key)[0])?.price||0)*qty,0);}
+function paintCoupon(){
+  const subtotal=cartSubtotal();
+  $("applyCoupon").disabled=!Object.keys(cart).length||couponPending||checkingOut;
+  $("removeCoupon").hidden=!couponResult&&!couponPending;
+  $("discountRow").hidden=!couponResult;
+  $("couponNote").hidden=!couponResult;
+  $("couponDiscount").textContent=couponResult?"−"+money(couponResult.discount):"";
+  $("couponTotal").textContent=money(couponResult?couponResult.total:subtotal);
+}
+async function applyCouponCode(code){
+  const request=++couponRequest;
+  couponResult=null;couponPending=false;
+  const items=couponItems();
+  couponSignature=currentCouponSignature();
+  if(!items.length){$("couponStatus").textContent="Add shoes first.";paintCoupon();return;}
+  if(!/^[A-Z0-9]{3,30}$/.test(code)){$("couponStatus").textContent="Enter a valid coupon code.";paintCoupon();return;}
+  couponPending=true;$("couponStatus").textContent="Checking coupon…";paintCoupon();
+  try{
+    const {data,error}=await db.functions.invoke("validate-coupon",{body:{code,items}});
+    if(request!==couponRequest)return;
+    if(error){let msg="Coupon unavailable. Please try again.";try{const detail=await error.context.json();if(typeof detail.error==="string")msg=detail.error;}catch{}throw new Error(msg);}
+    if(!data?.valid||data.code!==code||!Number.isFinite(data.discount)||!Number.isFinite(data.total)||data.discount<=0||Math.abs(data.subtotal-cartSubtotal())>0.01||data.total<0||Math.abs(data.total+data.discount-data.subtotal)>0.01)throw new Error("Coupon could not be verified.");
+    couponResult=data;$("couponStatus").textContent=code+" applied to estimate.";
+  }catch(e){if(request===couponRequest)$("couponStatus").textContent=e.message||"Coupon unavailable.";}
+  finally{if(request===couponRequest){couponPending=false;paintCoupon();}}
+}
+
+
 
 const $=id=>document.getElementById(id);
+$("applyCoupon").onclick=()=>applyCouponCode($("couponCode").value.trim().toUpperCase());
+$("couponCode").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("applyCoupon").disabled){e.preventDefault();$("applyCoupon").click();}});
+$("removeCoupon").onclick=()=>{++couponRequest;couponPending=false;couponResult=null;$("couponCode").value="";$("couponStatus").textContent="";paintCoupon();};
 
 const money=n=>
   "₹"+Number(n).toLocaleString("en-IN");
@@ -1543,6 +1597,12 @@ function updateCart(){
   $("checkout").disabled=
     !owner||!entries.length||checkingOut;
   $("whatsappOrder").disabled = !entries.length || checkingOut;
+  const signature=currentCouponSignature();
+  if(signature!==couponSignature&&(couponResult||couponPending)){
+    if(entries.length)applyCouponCode($("couponCode").value.trim().toUpperCase());
+    else $("removeCoupon").click();
+  }
+  paintCoupon();
 
 }
 
