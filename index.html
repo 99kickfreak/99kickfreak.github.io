@@ -1537,7 +1537,8 @@ $("whatsappOrder").addEventListener("click", () => {
     "Total: " + money(total)
   ].join("\n\n");
 
-  alert(message);
+  navigator.clipboard.writeText(message)   .then(() => toast("Order details copied"))   .catch(() => alert(message));
+  
 });
   $("drawer").classList.add("open");
 
