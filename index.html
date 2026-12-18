@@ -695,6 +695,22 @@ button:disabled{opacity:.45;cursor:not-allowed}
   .inventory-card{padding:12px}
   .stat{padding:12px}
 }
+
+/* Side-by-side catalogue collections; shared page scrolling. */
+#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:stretch}
+#grid .collection{min-width:0;padding:0 18px}
+#grid .collection:first-child{padding-left:0}
+#grid .collection:last-child{padding-right:0;border-left:1px solid var(--line)}
+#grid .collection h3.collection-title{margin:0 0 18px;font-size:16px;text-align:center}
+#grid .collection-products{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+#grid .collection .empty{padding:24px 4px}
+@media(max-width:600px){
+  #grid .collection{padding:0 6px}
+  #grid .collection .product-info{flex-wrap:wrap}
+  #grid .collection .product-info h3{overflow-wrap:anywhere}
+  #grid .collection .size-select{min-width:0;padding:8px 3px}
+  #grid .collection h3.collection-title{font-size:12px}
+}
 </style>
 </head>
 
@@ -1221,9 +1237,9 @@ function render(){
     p.name.toLowerCase().includes(q)
   );
 
-  $("grid").innerHTML=list.length?
+  const renderCards=items=>items.length?
 
-    list.map((p,i)=>`
+    items.map((p,i)=>`
 
     <article class="product"
     style="animation-delay:${i*45}ms">
@@ -1308,6 +1324,13 @@ function render(){
     `).join("")
 
     :'<div class="empty">No shoes found. Check back soon.</div>';
+
+  $("grid").innerHTML=["Simple","Premium"].map(type=>`
+    <section class="collection">
+      <h3 class="collection-title">${type} shoes</h3>
+      <div class="collection-products">${renderCards(list.filter(p=>p.type===type))}</div>
+    </section>
+  `).join("");
 
   for(const p of list){
 
