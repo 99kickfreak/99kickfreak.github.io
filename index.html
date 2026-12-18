@@ -1508,7 +1508,37 @@ $("whatsappOrder").disabled =
 }
 
 function openCart(){
+$("whatsappOrder").addEventListener("click", () => {
+  if (checkingOut) return;
+  updateCart();
 
+  const lines = [];
+  let total = 0;
+
+  for (const [key, qty] of Object.entries(cart)) {
+    const [id, size, colour] = JSON.parse(key);
+    const p = products.find(x => x.id === id);
+
+    if (!p || !available(p, colour, size)) continue;
+
+    total += p.price * qty;
+
+    lines.push(
+      `${p.name}\nColour: ${colour}\nUK Size: ${size}\nQuantity: ${qty}\nPrice: ${money(p.price * qty)}`
+    );
+  }
+
+  if (!lines.length) return;
+
+  const message = [
+    "99KICKFREAK - Order Preview",
+    ...lines,
+    "Delivery: FREE",
+    "Total: " + money(total)
+  ].join("\n\n");
+
+  alert(message);
+});
   $("drawer").classList.add("open");
 
   $("backdrop").classList.add("open");
