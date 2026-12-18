@@ -1537,7 +1537,7 @@ $("whatsappOrder").addEventListener("click", () => {
     "Total: " + money(total)
   ].join("\n\n");
 
-  navigator.clipboard.writeText(message)   .then(() => toast("Order details copied"))   .catch(() => alert(message));
+  const businessNumber = "COUNTRY_CODE_AND_BUSINESS_NUMBER"; window.open(   "https://wa.me/" + businessNumber +   "?text=" + encodeURIComponent(message),   "_blank",   "noopener,noreferrer" );   .then(() => toast("Order details copied"))   .catch(() => alert(message));
   
 });
   $("drawer").classList.add("open");
