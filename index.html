@@ -1520,7 +1520,7 @@ $("whatsappOrder").addEventListener("click", () => {
   }
   if (!lines.length) return;
   const message = ["99KICKFREAK - Order Preview", ...lines, "Delivery: FREE", "Total: " + money(total)].join("\n\n");
-  alert(message);
+  const businessNumber = "APPROVED_BUSINESS_NUMBER"; const url = "https://wa.me/" + businessNumber   + "?text=" + encodeURIComponent(message);  window.open(url, "_blank", "noopener,noreferrer");
 });
 
 function openCart(){
