@@ -1044,7 +1044,7 @@ aria-label="Shopping bag">
 </div>
 <div class="subtotal" id="discountRow" hidden><span>Discount</span><strong id="couponDiscount"></strong></div>
 <div class="subtotal" style="margin-top:12px"><span>Estimated total</span><strong id="couponTotal">₹0</strong></div>
-<div class="fine" id="couponNote" hidden>Coupon estimate only. Final discount requires confirmation. Online test checkout does not apply coupons.</div>
+<div class="fine" id="couponNote" hidden>Coupon estimate only. Final discount requires confirmation. Only the sandbox quiz coupon is supported in test checkout.</div>
 <button class="checkout" id="checkout" disabled>
 Proceed to Checkout
 </button>
@@ -1090,6 +1090,8 @@ let busy=false;
 let checkingOut=false;
 let toastTimer;
 let loadVersion=0;
+const REWARD_KEY="99kickfreak-sandbox-reward";
+function sandboxReward(){try{return JSON.parse(sessionStorage.getItem(REWARD_KEY)||"null");}catch{return null;}}
 let couponResult=null, couponRequest=0, couponPending=false, couponSignature="";
 function couponItems(){
   return Object.entries(cart).map(([key,quantity])=>({id:JSON.parse(key)[0],quantity}));
@@ -1116,7 +1118,7 @@ async function applyCouponCode(code){
   if(!/^[A-Z0-9]{3,30}$/.test(code)){$("couponStatus").textContent="Enter a valid coupon code.";paintCoupon();return;}
   couponPending=true;$("couponStatus").textContent="Checking coupon…";paintCoupon();
   try{
-    const {data,error}=await db.functions.invoke("validate-coupon",{body:{code,items}});
+    const {data,error}=await db.functions.invoke("validate-coupon",{body:{code,items,session_id:code==="VIP400SANDBOX"&&owner?sandboxReward()?.session_id:undefined}});
     if(request!==couponRequest)return;
     if(error){let msg="Coupon unavailable. Please try again.";try{const detail=await error.context.json();if(typeof detail.error==="string")msg=detail.error;}catch{}throw new Error(msg);}
     if(!data?.valid||data.code!==code||!Number.isFinite(data.discount)||!Number.isFinite(data.total)||data.discount<=0||Math.abs(data.subtotal-cartSubtotal())>0.01||data.total<0||Math.abs(data.total+data.discount-data.subtotal)>0.01)throw new Error("Coupon could not be verified.");
@@ -1130,7 +1132,7 @@ async function applyCouponCode(code){
 const $=id=>document.getElementById(id);
 $("applyCoupon").onclick=()=>applyCouponCode($("couponCode").value.trim().toUpperCase());
 $("couponCode").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("applyCoupon").disabled){e.preventDefault();$("applyCoupon").click();}});
-$("removeCoupon").onclick=()=>{++couponRequest;couponPending=false;couponResult=null;$("couponCode").value="";$("couponStatus").textContent="";paintCoupon();};
+$("removeCoupon").onclick=()=>{++couponRequest;couponPending=false;couponResult=null;sessionStorage.removeItem(REWARD_KEY);$("couponCode").value="";$("couponStatus").textContent="";paintCoupon();};
 
 const money=n=>
   "₹"+Number(n).toLocaleString("en-IN");
@@ -1603,6 +1605,11 @@ function updateCart(){
     else $("removeCoupon").click();
   }
   paintCoupon();
+  const reward=sandboxReward();
+  if(owner && reward?.coupon==="VIP400SANDBOX" && cartSubtotal()>=2000 && !$("couponCode").value && !couponPending){
+    $("couponCode").value=reward.coupon;
+    applyCouponCode(reward.coupon);
+  }
 
 }
 
@@ -1963,6 +1970,10 @@ async function proceedToCheckout(selectedCart=cart){
 
     );
 
+    const reward=sandboxReward();
+    const useReward=selectedCart===cart && couponResult?.code==="VIP400SANDBOX" && reward?.coupon==="VIP400SANDBOX" && couponSignature===currentCouponSignature();
+    if(useReward) sessionStorage.setItem("99kickfreak-checkout-coupon",JSON.stringify(reward));
+    else sessionStorage.removeItem("99kickfreak-checkout-coupon");
     window.location.href=CHECKOUT_URL;
 
   }catch(error){
