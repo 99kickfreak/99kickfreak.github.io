@@ -1044,7 +1044,7 @@ aria-label="Shopping bag">
 </div>
 <div class="subtotal" id="discountRow" hidden><span>Discount</span><strong id="couponDiscount"></strong></div>
 <div class="subtotal" style="margin-top:12px"><span>Estimated total</span><strong id="couponTotal">₹0</strong></div>
-<div class="fine" id="couponNote" hidden>Coupon estimate only. Final discount requires confirmation. Only the sandbox quiz coupon is supported in test checkout.</div>
+<div class="fine" id="couponNote" hidden>Discount subject to checkout confirmation.</div>
 <button class="checkout" id="checkout" disabled>
 Proceed to Checkout
 </button>
@@ -2072,8 +2072,8 @@ function setOwner(session){
   $("manageNav").hidden=!owner;
   $("manageButton").hidden=!owner;
   $("add-shoes").hidden=!owner;
-  $("checkout").hidden=false;
-  $("testNotice").hidden=false;
+  $("checkout").hidden=!owner;
+  $("testNotice").hidden=owner;
   $("whatsappOrder").hidden=false;
   $("ownerLoginLink").hidden=owner;
   render();
