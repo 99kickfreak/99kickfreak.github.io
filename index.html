@@ -1091,7 +1091,7 @@ let checkingOut=false;
 let toastTimer;
 let loadVersion=0;
 const REWARD_KEY="99kickfreak-sandbox-reward";
-function sandboxReward(){try{return JSON.parse(sessionStorage.getItem(REWARD_KEY)||"null");}catch{return null;}}
+function sandboxReward(){try{const r=JSON.parse(sessionStorage.getItem("99kickfreak-quiz-reward")||sessionStorage.getItem(REWARD_KEY)||"null");if((r?.code||r?.coupon)!=="VIP400SANDBOX"||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(r.session_id))return null;return {coupon:"VIP400SANDBOX",session_id:r.session_id};}catch{return null;}}
 let couponResult=null, couponRequest=0, couponPending=false, couponSignature="";
 function couponItems(){
   return Object.entries(cart).map(([key,quantity])=>({id:JSON.parse(key)[0],quantity}));
@@ -1103,7 +1103,7 @@ function cartSubtotal(){return Object.entries(cart).reduce((sum,[key,qty])=>sum+
 function paintCoupon(){
   const subtotal=cartSubtotal();
   $("applyCoupon").disabled=!Object.keys(cart).length||couponPending||checkingOut;
-  $("removeCoupon").hidden=!couponResult&&!couponPending;
+  $("removeCoupon").hidden=!couponResult&&!couponPending&&!$("couponCode").value;
   $("discountRow").hidden=!couponResult;
   $("couponNote").hidden=!couponResult;
   $("couponDiscount").textContent=couponResult?"−"+money(couponResult.discount):"";
@@ -1132,7 +1132,7 @@ async function applyCouponCode(code){
 const $=id=>document.getElementById(id);
 $("applyCoupon").onclick=()=>applyCouponCode($("couponCode").value.trim().toUpperCase());
 $("couponCode").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("applyCoupon").disabled){e.preventDefault();$("applyCoupon").click();}});
-$("removeCoupon").onclick=()=>{++couponRequest;couponPending=false;couponResult=null;sessionStorage.removeItem(REWARD_KEY);$("couponCode").value="";$("couponStatus").textContent="";paintCoupon();};
+$("removeCoupon").onclick=()=>{++couponRequest;couponPending=false;couponResult=null;sessionStorage.removeItem(REWARD_KEY);sessionStorage.removeItem("99kickfreak-quiz-reward");$("couponCode").value="";$("couponStatus").textContent="";paintCoupon();};
 
 const money=n=>
   "₹"+Number(n).toLocaleString("en-IN");
@@ -1600,9 +1600,9 @@ function updateCart(){
     !owner||!entries.length||checkingOut;
   $("whatsappOrder").disabled = !entries.length || checkingOut;
   const signature=currentCouponSignature();
-  if(signature!==couponSignature&&(couponResult||couponPending)){
+  if(signature!==couponSignature&&(couponResult||couponPending||$("couponCode").value==="VIP400SANDBOX")){
     if(entries.length)applyCouponCode($("couponCode").value.trim().toUpperCase());
-    else $("removeCoupon").click();
+    else {++couponRequest;couponPending=false;couponResult=null;$("couponCode").value="";$("couponStatus").textContent="";}
   }
   paintCoupon();
   const reward=sandboxReward();
@@ -1830,6 +1830,8 @@ async function proceedToCheckout(selectedCart=cart){
   if(!owner)return;
 
   if(checkingOut)return;
+  if(selectedCart===cart && couponPending){toast("Wait for coupon verification.");return;}
+  if(selectedCart===cart && $("couponCode").value==="VIP400SANDBOX" && !couponResult){toast("Verify or clear the coupon before checkout.");return;}
 
   checkingOut=true;
 
