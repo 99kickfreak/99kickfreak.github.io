@@ -840,6 +840,25 @@ button,input,select,textarea{font-family:inherit}
 .hero-cta,.buy,.checkout,.save-button,.upload{background:#29251e;border-color:#29251e;color:#fffaf0}.add,.outline{border-color:#a18a62;color:#29251e}.hero-cta,.buy,.checkout,.add,.outline{letter-spacing:.04em}.ethos-welcome{background:radial-gradient(ellipse,#fffaf0,#e5d8c1)}.ethos-welcome-inner{border:1px solid #a18a62;padding:clamp(24px,6vw,80px);outline:1px solid #a18a6255;outline-offset:8px}.ethos-welcome[hidden]{display:none!important}.ethos-welcome-tag{color:#66543a}
 @media(max-width:760px){.hero{margin:12px 4vw 0;padding:8px}.hero-copy{padding:30px 16px}.hero-visual{min-height:260px}.category-grid>a{min-height:150px;padding:16px}.hero p{font-size:16px}}
 
+
+/* Editorial collection navigation */
+.category-heading p{color:#665b4c;margin:-12px 0 24px;font-size:15px}
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.category-grid>a{padding:0;display:flex;overflow:hidden;min-height:0;background:#faf5eb;cursor:pointer;transition:box-shadow .25s,transform .25s}
+.category-grid>a:hover{transform:translateY(-3px);box-shadow:0 12px 30px #49371e20;background:#faf5eb}
+.category-grid>a:focus-visible{outline:3px solid #806747;outline-offset:4px}
+.collection-photo{aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#e4d7c1,#f7efe1);position:relative}
+.collection-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.collection-photo img[hidden]{display:none}.category-grid>a:hover img{transform:scale(1.035)}
+.collection-copy{padding:22px;display:flex;flex-direction:column;gap:12px}
+.category-grid .collection-copy span{font-size:10px;letter-spacing:.15em;color:#75634b}
+.category-grid .collection-copy strong{font-size:clamp(24px,3vw,40px)}
+.category-grid .collection-copy small{display:flex;align-items:center;justify-content:space-between;background:#30291f;color:#fffaf0;padding:13px 16px;font-size:13px;letter-spacing:.04em;min-height:44px}
+.category-grid .collection-copy small b{font-size:19px;font-weight:400}.category-grid>a:not(#openFootwear) .collection-copy small{background:transparent;border:1px solid #9e8b70;color:#30291f}
+@media(max-width:600px){.category-grid{gap:10px}.collection-copy{padding:12px;gap:8px}.category-grid .collection-copy small{padding:9px;font-size:11px}.collection-photo{aspect-ratio:4/3}.category-grid .collection-copy strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.category-grid>a,.collection-photo img{transition:none}.category-grid>a:hover{transform:none}}
+
+.hero-visual{padding-bottom:76px!important}.hero-visual #heroProduct{animation:ethosSlide .55s ease both}.hero-visual [hidden]{display:none!important}.hero-caption{bottom:42px!important;text-align:center}.hero-controls{position:absolute;bottom:12px;left:18px;right:18px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:2}.hero-controls button{background:#faf5eb;color:#29251e;border:1px solid #a18a62;cursor:pointer;min-width:34px;min-height:32px;font-size:16px}.hero-dots{display:flex;gap:3px;align-items:center}.hero-dots button{border:0;background:transparent;min-width:24px;min-height:30px;padding:0;display:grid;place-items:center}.hero-dots button:after{content:'';width:7px;height:7px;border-radius:50%;background:#a18a62}.hero-dots button[aria-current=true]:after{background:#29251e;width:10px;height:10px}.hero-controls button:focus-visible{outline:2px solid #29251e;outline-offset:2px}@keyframes ethosSlide{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.hero-visual #heroProduct{animation:none}}
 </style>
 </head>
 
@@ -913,6 +932,7 @@ Explore footwear ↗
 <div class="hero-fallback" id="heroFallback">CHARACTER<br>DEFINES<br>EXISTENCE.</div>
 <img id="heroProduct" alt="" hidden>
 <div class="hero-caption" id="heroCaption">Explore the collection</div>
+<div class="hero-controls" id="heroControls" hidden><button type="button" id="heroPrev" aria-label="Previous product">&#8592;</button><div class="hero-dots" id="heroDots"></div><button type="button" id="heroNext" aria-label="Next product">&#8594;</button><button type="button" id="heroPause" aria-label="Pause slideshow">&#10074;&#10074;</button></div>
 </div>
 
 </section>
@@ -923,7 +943,7 @@ Explore footwear ↗
 <span>Free delivery</span>
 </div>
 
-<section class="category-edit" id="categories"><div class="category-heading"><span>THE ETHOS EDIT</span><h2>Explore our world.</h2></div><div class="category-grid"><a href="#shop" id="openFootwear" data-open-collection="shop" aria-controls="shop" aria-expanded="false"><span>01 / AVAILABLE</span><strong>Footwear</strong><small>Explore collection ↗</small></a><a href="#clothing-collection" data-open-collection="clothing-collection" aria-controls="clothing-collection" aria-expanded="false"><span>02 / COMING SOON</span><strong>Clothing</strong><small>Explore collection ↗</small></a><a href="#watches-collection" data-open-collection="watches-collection" aria-controls="watches-collection" aria-expanded="false"><span>03 / COMING SOON</span><strong>Watches</strong><small>Explore collection ↗</small></a><a href="#accessories-collection" data-open-collection="accessories-collection" aria-controls="accessories-collection" aria-expanded="false"><span>04 / COMING SOON</span><strong>Accessories</strong><small>Explore collection ↗</small></a></div></section>
+<section class="category-edit" id="categories"><div class="category-heading"><span>THE ETHOS EDIT</span><h2>Explore our world.</h2><p>Choose a collection to explore.</p></div><div class="category-grid"><a href="#shop" id="openFootwear" data-open-collection="shop" aria-controls="shop" aria-expanded="false"><div class="collection-photo" aria-hidden="true"><img id="mainFootwearPhoto" alt="" hidden></div><div class="collection-copy"><span>01 / AVAILABLE</span><strong>Footwear</strong><small>Shop footwear <b aria-hidden="true">→</b></small></div></a><a href="#clothing-collection" data-open-collection="clothing-collection" aria-controls="clothing-collection" aria-expanded="false"><div class="collection-photo" aria-hidden="true"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" onerror="this.hidden=true"></div><div class="collection-copy"><span>02 / COMING SOON</span><strong>Clothing</strong><small>Explore clothing <b aria-hidden="true">→</b></small></div></a><a href="#watches-collection" data-open-collection="watches-collection" aria-controls="watches-collection" aria-expanded="false"><div class="collection-photo" aria-hidden="true"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" onerror="this.hidden=true"></div><div class="collection-copy"><span>03 / COMING SOON</span><strong>Watches</strong><small>Explore watches <b aria-hidden="true">→</b></small></div></a><a href="#accessories-collection" data-open-collection="accessories-collection" aria-controls="accessories-collection" aria-expanded="false"><div class="collection-photo" aria-hidden="true"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=900&amp;q=80" onerror="this.hidden=true"></div><div class="collection-copy"><span>04 / COMING SOON</span><strong>Accessories</strong><small>Explore accessories <b aria-hidden="true">→</b></small></div></a></div></section>
 <section class="section" id="shop" hidden>
 
 <div class="heading">
@@ -1167,7 +1187,7 @@ const OWNER = "da7ec534-cba5-4714-b0e1-0d48ddb38f72";
 const CHECKOUT_URL = "/checkout-preview/checkout.html";
 
 const FOOTWEAR = ['Sneakers', 'Casual shoes', 'Sports shoes', 'Formal shoes', 'Boots', 'Slides & sandals'];
-const displayType = p =>   p.type === "Simple" || p.type === "Premium"     ? "Sneakers"     : FOOTWEAR.includes(p.type)       ? p.type       : "Other footwear";
+const displayType = p => ["Simple", "Premium"].includes(p.type) ? "Sneakers" : FOOTWEAR.includes(p.type) ? p.type : "Other footwear";
 const SIZES = ["6","7","8","9","10"];
 
 const EXTENSIONS = {
@@ -1393,18 +1413,34 @@ function selectedColour(p){
 
 }
 
+let heroItems=[], heroIndex=0, heroTimer=null, heroSignature='', heroPaused=window.matchMedia('(prefers-reduced-motion: reduce)').matches, heroRequest=0;
+function showHero(index){
+  if(!heroItems.length)return;
+  heroIndex=(index+heroItems.length)%heroItems.length;
+  const p=heroItems[heroIndex], img=$("heroProduct"), request=++heroRequest;
+  const preload=new Image();
+  preload.onload=()=>{if(request!==heroRequest)return;img.src=preload.src;img.alt=p.name;img.hidden=false;$("heroFallback").hidden=true;$("heroCaption").textContent=p.name;img.style.animation='none';void img.offsetWidth;img.style.animation='';};
+  preload.onerror=()=>{if(request!==heroRequest)return;img.hidden=true;$("heroFallback").hidden=false;$("heroCaption").textContent=p.name;};
+  preload.src=safeImage(p.image);
+  Array.from($("heroDots").children).forEach((dot,i)=>dot.setAttribute('aria-current',String(i===heroIndex)));
+}
+function startHeroTimer(){clearInterval(heroTimer);if(!heroPaused&&heroItems.length>1)heroTimer=setInterval(()=>{if(!document.hidden&&!document.querySelector('.hero-visual').matches(':hover, :focus-within'))showHero(heroIndex+1);},4000);}
 function updateHero(){
-  const p=products.find(p=>p.active && safeImage(p.image) && getColours(p).some(c=>SIZES.some(size=>available(p,c.name,size)))) || products.find(p=>p.active && safeImage(p.image));
-  const img=$("heroProduct");
-  if(!p){img.hidden=true;$("heroFallback").hidden=false;$("heroCaption").textContent="Explore the collection";return;}
-  img.onload=()=>{img.hidden=false;$("heroFallback").hidden=true;$("heroCaption").textContent=p.name;};
-  img.onerror=()=>{img.hidden=true;$("heroFallback").hidden=false;$("heroCaption").textContent="Explore the collection";};
-  const src=safeImage(p.image);img.alt=p.name;
-  if(img.getAttribute("src")!==src)img.src=src;
-  else if(img.complete && img.naturalWidth)img.onload();
+  const items=products.filter(p=>p.active&&safeImage(p.image));
+  const signature=JSON.stringify(items.map(p=>[p.id,p.name,p.image]));
+  if(signature===heroSignature)return;heroSignature=signature;heroItems=items;clearInterval(heroTimer);++heroRequest;
+  $("heroControls").hidden=items.length<2;$("heroDots").replaceChildren();
+  if(!items.length){$("heroProduct").hidden=true;$("heroFallback").hidden=false;$("heroCaption").textContent='Explore the collection';return;}
+  items.forEach((p,i)=>{const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','Show '+p.name);dot.onclick=()=>{showHero(i);startHeroTimer();};$("heroDots").append(dot);});
+  $("heroPrev").onclick=()=>{showHero(heroIndex-1);startHeroTimer();};$("heroNext").onclick=()=>{showHero(heroIndex+1);startHeroTimer();};
+  const pause=$("heroPause");const sync=()=>{pause.textContent=heroPaused?'▶':'Ⅱ';pause.setAttribute('aria-label',heroPaused?'Play slideshow':'Pause slideshow');};pause.onclick=()=>{heroPaused=!heroPaused;sync();startHeroTimer();};sync();showHero(0);startHeroTimer();
 }
 function render(){
   updateHero();
+  const cover = document.getElementById('mainFootwearPhoto');
+  const featured = products.find(p=>p.active && safeImage(p.image));
+  if(cover){cover.hidden=!featured; if(featured){cover.onerror=()=>{cover.hidden=true;}; const url=safeImage(featured.image); if(cover.getAttribute('src')!==url)cover.src=url;}}
+
   document.querySelectorAll('.category-tile').forEach(tile=>{
     const product=products.find(p=>p.active && displayType(p)===tile.dataset.filter && safeImage(p.image));
     const img=tile.querySelector('img');
