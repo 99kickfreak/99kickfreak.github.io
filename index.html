@@ -1167,7 +1167,7 @@ const OWNER = "da7ec534-cba5-4714-b0e1-0d48ddb38f72";
 const CHECKOUT_URL = "/checkout-preview/checkout.html";
 
 const FOOTWEAR = ['Sneakers', 'Casual shoes', 'Sports shoes', 'Formal shoes', 'Boots', 'Slides & sandals'];
-const displayType = p => FOOTWEAR.includes(p.type) ? p.type : "Other footwear";
+const displayType = p =>   p.type === "Simple" || p.type === "Premium"     ? "Sneakers"     : FOOTWEAR.includes(p.type)       ? p.type       : "Other footwear";
 const SIZES = ["6","7","8","9","10"];
 
 const EXTENSIONS = {
