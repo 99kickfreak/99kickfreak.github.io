@@ -859,6 +859,14 @@ button,input,select,textarea{font-family:inherit}
 @media(prefers-reduced-motion:reduce){.category-grid>a,.collection-photo img{transition:none}.category-grid>a:hover{transform:none}}
 
 .hero-visual{padding-bottom:76px!important}.hero-visual #heroProduct{animation:ethosSlide .55s ease both}.hero-visual [hidden]{display:none!important}.hero-caption{bottom:42px!important;text-align:center}.hero-controls{position:absolute;bottom:12px;left:18px;right:18px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:2}.hero-controls button{background:#faf5eb;color:#29251e;border:1px solid #a18a62;cursor:pointer;min-width:34px;min-height:32px;font-size:16px}.hero-dots{display:flex;gap:3px;align-items:center}.hero-dots button{border:0;background:transparent;min-width:24px;min-height:30px;padding:0;display:grid;place-items:center}.hero-dots button:after{content:'';width:7px;height:7px;border-radius:50%;background:#a18a62}.hero-dots button[aria-current=true]:after{background:#29251e;width:10px;height:10px}.hero-controls button:focus-visible{outline:2px solid #29251e;outline-offset:2px}@keyframes ethosSlide{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.hero-visual #heroProduct{animation:none}}
+
+/* Refined ETHOS hero action */
+.hero .hero-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;min-height:48px;padding:12px 22px;background:transparent;color:#493b27;border:1px solid #a18a62;border-radius:0;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.14em;text-decoration:none;transition:background .25s,color .25s,border-color .25s;max-width:100%;box-sizing:border-box}
+.hero .hero-cta-arrow{font-size:21px;line-height:1;transition:transform .25s;letter-spacing:0}
+.hero .hero-cta:hover{background:#493b27;color:#fffaf0;border-color:#493b27}
+.hero .hero-cta:hover .hero-cta-arrow{transform:translateX(4px)}
+.hero .hero-cta:focus-visible{outline:2px solid #80663e;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.hero .hero-cta,.hero .hero-cta-arrow{transition:none}}
 </style>
 </head>
 
@@ -922,8 +930,8 @@ FASHION & LIFESTYLE / 2026
 Character that defines existence. Explore footwear, clothing, watches and accessories.
 </p>
 
-<a class="hero-cta" href="#shop" data-open-collection="shop" aria-controls="shop" aria-expanded="false">
-Explore footwear ↗
+<a class="hero-cta" href="#categories" data-collections-home>
+<span>Explore collections</span><span class="hero-cta-arrow" aria-hidden="true">→</span>
 </a>
 
 </div>
