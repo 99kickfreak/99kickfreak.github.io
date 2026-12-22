@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#151515">
 
 <title>ETHOS | Fashion & Lifestyle</title>
-<meta name="description" content="Explore stylish shoes at ETHOS. Simple shoes ₹1,199 and premium shoes ₹1,799.">
+<meta name="description" content="Explore stylish shoes at ETHOS. Explore footwear by style.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://99kickfreak.github.io/">
 <meta property="og:type" content="website">
@@ -705,10 +705,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #grid .collection:first-child{padding-left:0}
 #grid .collection:last-child{padding-right:0;border-left:1px solid #aaa69a}
 #grid .collection-title{margin:0 0 24px;font-size:clamp(20px,2.5vw,40px);font-weight:1000;font-style:italic;letter-spacing:-.05em;text-transform:uppercase;line-height:1.1}
-#grid .collection-title:before{content:'Simple collection';display:table;background:var(--lime);padding:5px 10px;margin-bottom:10px;font-size:12px;letter-spacing:0}
-#grid .collection:last-child .collection-title:before{content:'Premium collection'}
-#grid .collection-title:after{content:'₹1,199';display:table;background:#414332;color:white;padding:6px 13px;margin-top:10px;font-size:16px;transform:rotate(-3deg);letter-spacing:0}
-#grid .collection:last-child .collection-title:after{content:'₹1,799'}
 #grid .collection-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;align-items:start}
 #grid .product{width:100%;min-width:0}
 #grid .photo{border-radius:12px;border:1px solid #15151530;box-shadow:0 5px 12px #15151512}
@@ -751,10 +747,113 @@ body{font-family:Inter,Arial,Helvetica,sans-serif;-webkit-font-smoothing:antiali
 /* ETHOS visual layer */
 :root{--bg:#fff;--ink:#181818;--lime:#181818;--muted:#666;--line:#e3e1dc}
 .logo{font-size:30px;font-weight:500;letter-spacing:.24em}.header{height:76px}.announce{font-size:10px;letter-spacing:.16em}.hero{background:#f3f1ec;color:#181818;min-height:490px}.hero-copy{padding:64px 10%}.hero h1{font-weight:500;letter-spacing:-.075em;font-size:clamp(48px,7vw,98px)}.hero p{color:#555}.eyebrow,.eyebrow.dark{color:#555;letter-spacing:.18em}.hero-cta,.buy,.checkout,.save-button{background:#181818;color:white;border-color:#181818;border-radius:0}.buy:hover:not(:disabled){background:#444}.hero-visual{background:#e7e4dd}.hero-visual:before{content:none}.hero-fallback{color:#292929;font-weight:500}.hero-caption{color:#555}.hero-visual img{border-radius:0}.perks span:before{color:#555}.category-edit{padding:55px 5vw;background:white;scroll-margin-top:85px}.category-heading span{font-size:10px;letter-spacing:.18em}.category-heading h2{font-size:36px;font-weight:500;letter-spacing:-.04em;margin:12px 0 24px}.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.category-grid>*{min-height:180px;background:#f1efea;padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:#181818;text-decoration:none}.category-grid>a{background:#e2dfd7}.category-grid span,.category-grid small{font-size:10px;letter-spacing:.08em}.category-grid strong{font-size:clamp(18px,2.4vw,34px);font-weight:500;overflow-wrap:anywhere}.heading h2,#grid .collection-title{font-weight:500}.price-box,.search,.filter,.size-select,.add,.bag,#grid .photo{border-radius:0}.footer .logo{color:white}.footer-links a:hover{color:#ddd}.footer .logo span{color:white}.footer:after{content:'CHARACTER THAT DEFINES EXISTENCE.';font-size:10px;letter-spacing:.18em;color:#ccc}.type-label{color:#181818}.mobile-nav{overflow:auto;justify-content:flex-start}.service-note{background:#f3f1ec}@media(max-width:760px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-grid>*{min-height:140px;padding:15px}.hero-copy{padding:40px 6% 20px}.logo{font-size:25px}.nav{display:none}.mobile-nav{display:flex;white-space:nowrap}.header{height:64px}}
+
+/* ETHOS category navigation: explicit contrast in every state */
+#shop .toolbar{display:flex;flex-direction:column;align-items:stretch;gap:18px;margin:32px 0}
+#shop #filters{display:flex;flex-wrap:nowrap;gap:26px;overflow-x:auto;max-width:100%;border-bottom:1px solid #dededb;scrollbar-width:thin}
+#shop #filters .filter{flex:0 0 auto;white-space:nowrap;background:transparent;color:#555;border:0;border-bottom:2px solid transparent;border-radius:0;padding:15px 2px;font-size:14px;font-weight:500;line-height:1.4;transition:color .2s,border-color .2s}
+#shop #filters .filter:hover,#shop #filters .filter.active{background:transparent;color:#151515;border-bottom-color:#151515}
+#shop #filters .filter.active{font-weight:700}
+#shop #filters .filter:focus-visible{outline:2px solid #555;outline-offset:-4px}
+#shop .search{align-self:flex-end;width:min(100%,340px);background:#f5f5f3;color:#151515;border:1px solid #dededb;border-radius:4px;padding:13px 16px;min-height:44px}
+#shop .search::placeholder{color:#666}
+@media(max-width:600px){#shop #filters{gap:20px}#shop #filters .filter{font-size:13px}#shop .search{width:100%}}
+
+/* ETHOS editorial controls */
+#shop #filters{display:block;overflow:visible;border:0;max-width:none}
+.footwear-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}
+#shop #filters .category-tile{display:block;width:100%;padding:0;text-align:left;border:0;background:white;color:#171717;white-space:normal;font-weight:500}
+.tile-visual{display:grid;place-items:center;aspect-ratio:4/5;background:#efede8;overflow:hidden;position:relative}
+.category-tile:nth-child(even) .tile-visual{background:#e6e5e1}
+.tile-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .35s ease}
+.tile-placeholder{font-size:clamp(38px,7vw,92px);font-weight:300;letter-spacing:-.06em;color:#777;display:grid;gap:8px;text-align:center}
+.tile-placeholder small{font-size:9px;letter-spacing:.15em;color:#555}
+.tile-label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid #dededb;font-size:16px}
+.category-tile:hover img{transform:scale(1.035)}
+#shop #filters .category-tile.active .tile-label{border-bottom:2px solid #171717;font-weight:700}
+#shop #filters .all-filter{display:flex;align-items:center;gap:12px;margin-top:20px;color:#171717;border-bottom:1px solid #aaa;padding:10px 0;font-size:14px}
+.header .bag{display:flex;align-items:center;gap:9px;background:transparent;color:#171717;border:0;padding:10px 4px;font-size:13px;min-height:44px}
+.header .bag:hover{background:#f0efeb}
+#count{display:grid;place-items:center;background:#171717;color:white;border-radius:50%;min-width:22px;height:22px;font-size:11px;padding:0 4px}
+.hero-cta,.checkout,.buy,.add,.upload,.save-button,.outline,.coupon-input-row button{min-height:44px;letter-spacing:.06em;transition:background .2s,color .2s,border-color .2s;font-weight:600}
+.hero-cta,.checkout,.buy,.upload,.save-button{background:#171717;color:white;border:1px solid #171717}
+.hero-cta:hover,.checkout:hover:not(:disabled),.buy:hover:not(:disabled),.upload:hover,.save-button:hover{background:#41413e;color:white}
+.add,.outline{background:white;color:#171717;border:1px solid #aaa}
+.add:hover:not(:disabled),.outline:hover{background:#171717;color:white;border-color:#171717}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #777;outline-offset:3px}
+.qty button{width:32px;height:32px;border-radius:0;color:#171717;background:white}
+.close{min-width:44px;min-height:44px;color:#171717}
+#whatsappOrder{background:white!important;color:#171717!important;border:1px solid #171717!important}
+#whatsappOrder:hover:not(:disabled){background:#eaeae6!important}
+@media(max-width:600px){.footwear-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.tile-label{font-size:13px}.bag-word{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.future-collection{scroll-margin-top:90px;background:white}.future-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.future-tile{background:#f1efea;min-height:190px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}.future-tile span,.future-tile small{font-size:11px;letter-spacing:.08em;color:#555}.future-tile strong{font-size:24px;font-weight:500}.future-note{color:#555;font-size:14px;margin:24px 0}.collection-back{color:#181818;text-decoration:none;border-bottom:1px solid;padding-bottom:5px}.category-grid a[aria-expanded=true]{outline:1px solid #181818;outline-offset:-1px}.mobile-nav{flex-wrap:wrap;overflow:visible;gap:12px}.category-grid a:hover{background:#d9d6ce}@media(max-width:760px){.future-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.future-tile{padding:15px;min-height:140px}.future-tile strong{font-size:19px}}
+
+/* ETHOS: warm paper background, shared across storefront sections */
+:root{--bg:#f6f4ef;--line:#dedbd3}
+body{background-color:#f6f4ef;background-image:radial-gradient(ellipse at 12% 8%,#fffdf8 0%,transparent 55%),radial-gradient(ellipse at 92% 42%,#eae6dc80 0%,transparent 58%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.045'/%3E%3C/svg%3E");}
+.header{background:#faf9f5ed;border-bottom-color:#dedbd3}
+.category-edit,#shop,.future-collection{background:transparent;background-image:none}
+.hero{background:linear-gradient(115deg,#faf8f3,#ede9df)}
+.hero-visual{background:#e9e5dc}
+.perks,.service-note{background:#f1eee6a6;border-color:#dedbd3}
+#shop #filters .category-tile{background:transparent}
+#shop .search{background:#ffffffb8}
+.mobile-nav{background:#faf9f5}
+.category-grid>*{background:#ebe7de}.category-grid>a{background:#e7e2d8}
+.drawer,.coupon-box,.inventory-card{background:#fffefa}
+
+
+/* ETHOS V7 — quiet editorial design */
+:root{--bg:#f8f7f3;--line:#dedcd5;--ink:#191919;--lime:#191919}
+body{background:#f8f7f3;background-image:none}
+.announce{background:#191919;color:#fff;font-weight:400;letter-spacing:.14em;padding:9px}
+.header{background:#f8f7f3f5;backdrop-filter:none}
+.logo{font-weight:500;letter-spacing:.26em}
+.hero{background:transparent;margin:0 5vw;min-height:480px;border-bottom:1px solid var(--line)}
+.hero-copy{padding:64px 8% 64px 0}.hero h1{font-weight:400;letter-spacing:-.065em}.hero p{color:#555}
+.hero-visual{background:#eeece6}.hero-fallback{font-weight:400;letter-spacing:-.045em}.hero-cta{border-radius:0;font-weight:500}
+.perks{background:transparent;border-bottom:1px solid var(--line);font-weight:400}.perks span:before{content:none}
+.category-edit{padding:64px 5vw}.category-heading h2{font-weight:400;font-size:clamp(30px,4vw,48px)}
+.category-grid{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.category-grid>a{background:transparent;border-right:1px solid var(--line);min-height:190px;padding:24px;transition:background .2s}.category-grid>a:last-child{border-right:0}.category-grid a:hover{background:#eeece6}.category-grid strong{font-weight:400}.category-grid span,.category-grid small{color:#555}
+.header .bag:hover{background:transparent}.header .bag{gap:6px}#count{background:transparent;color:#191919;border:1px solid #aaa;min-width:20px;height:20px}
+.future-tile,.tile-visual{background:#eeece6}.service-note{background:transparent}
+.ethos-welcome{position:fixed;inset:0;z-index:2147483647;background:#f8f7f3;color:#191919;display:grid;place-items:center;pointer-events:none;animation:ethos-exit 1.8s both}
+.ethos-welcome-inner{text-align:center;padding:24px}.ethos-welcome-mark{font-size:clamp(46px,12vw,100px);font-weight:400;letter-spacing:.25em;padding-left:.25em;animation:ethos-rise .65s both}.ethos-welcome-tag{font-size:clamp(9px,2vw,12px);letter-spacing:.18em;text-transform:uppercase;margin-top:18px;animation:ethos-rise .55s .3s both}
+@keyframes ethos-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ethos-exit{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(max-width:760px){.hero{min-height:0;margin:0 5vw}.hero-copy{padding:40px 0 24px}.category-edit{padding:40px 5vw}.category-grid>a{min-height:145px;padding:16px}.category-grid>a:nth-child(2){border-right:0}.category-grid>a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){.ethos-welcome{display:none!important}}
+
+
+/* V8: heritage editorial design */
+:root{--heritage:#f5efe3;--ink:#29251e;--gold:#a18a62;--line:#d8cbb6;--classic:Georgia,'Times New Roman',serif}
+body{color:var(--ink);background-color:var(--heritage);background-image:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,transparent 65%),repeating-linear-gradient(45deg,transparent 0 34px,#a18a620c 34px 35px,transparent 35px 70px),repeating-linear-gradient(-45deg,transparent 0 34px,#a18a620c 34px 35px,transparent 35px 70px);font-family:var(--classic)}
+button,input,select,textarea{font-family:inherit}
+.logo,.ethos-welcome-mark{font-family:var(--classic);font-weight:400;letter-spacing:.22em}
+.header,.mobile-nav{background:#f8f2e7f5}.announce{background:#29251e;color:#f8f2e7}.nav a,.mobile-nav a{font-family:var(--classic);font-weight:400}
+.hero{margin:24px 5vw 0;border:1px solid var(--line);background:#fffaf0b8;padding:12px;gap:0}.hero-copy{padding:clamp(28px,5vw,76px);align-self:center}.hero h1{font-family:var(--classic);font-size:clamp(48px,6.8vw,100px);letter-spacing:-.055em;line-height:1.03;color:var(--ink)}.hero p{font-size:18px;line-height:1.65;color:#625747}.eyebrow{color:#77613f;letter-spacing:.19em}
+.hero-visual{background:radial-gradient(ellipse at 50% 40%,#f9f0df,#ded0b8);border:1px solid #bca98a;isolation:isolate}.hero-visual:after{content:'';position:absolute;inset:12px;border:1px solid #a18a6266;pointer-events:none;z-index:-1}.hero-visual:before{content:'';position:absolute;inset:28px 18% 0;border:1px solid #a18a6244;border-radius:50% 50% 0 0;pointer-events:none;z-index:-1}.hero-fallback{font-family:var(--classic);font-style:italic;line-height:1.13;color:#493c2c}.hero-caption{color:#66543a}
+.category-edit,.section{background:transparent}.category-heading h2,.heading h2,#grid .collection-title,.category-grid strong,.product-info h3,.future-tile strong{font-family:var(--classic);font-weight:400;letter-spacing:-.025em}.category-grid{gap:12px;border:0}.category-grid>a{background:#fffaf0b0;border:1px solid var(--line)!important;min-height:200px;position:relative}.category-grid>a:hover{background:#e9ddc7}.category-grid strong{font-size:clamp(24px,3vw,40px)}
+.hero-cta,.buy,.checkout,.save-button,.upload{background:#29251e;border-color:#29251e;color:#fffaf0}.add,.outline{border-color:#a18a62;color:#29251e}.hero-cta,.buy,.checkout,.add,.outline{letter-spacing:.04em}.ethos-welcome{background:radial-gradient(ellipse,#fffaf0,#e5d8c1)}.ethos-welcome-inner{border:1px solid #a18a62;padding:clamp(24px,6vw,80px);outline:1px solid #a18a6255;outline-offset:8px}.ethos-welcome[hidden]{display:none!important}.ethos-welcome-tag{color:#66543a}
+@media(max-width:760px){.hero{margin:12px 4vw 0;padding:8px}.hero-copy{padding:30px 16px}.hero-visual{min-height:260px}.category-grid>a{min-height:150px;padding:16px}.hero p{font-size:16px}}
+
 </style>
 </head>
 
 <body>
+<div class="ethos-welcome" id="ethosWelcome" aria-hidden="true" hidden><div class="ethos-welcome-inner"><div class="ethos-welcome-mark">ETHOS</div><div class="ethos-welcome-tag">Character That Defines Existence.</div></div></div>
+<script>
+(function(){
+ const el=document.getElementById('ethosWelcome');
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ try{if(sessionStorage.getItem('ethos-welcome-v7'))return;sessionStorage.setItem('ethos-welcome-v7','1');}catch(e){}
+ el.hidden=false;
+ setTimeout(function(){el.remove();},1850);
+})();
+</script>
 
 <div class="announce">
 FREE DELIVERY ON EVERY ORDER · EXPLORE THE COLLECTION
@@ -767,9 +866,9 @@ ETHOS
 </a>
 
 <nav class="nav">
-<a href="#categories">Collections</a><a href="#shop" data-category="All">Footwear</a>
-<a href="#shop" data-category="Simple">Simple shoes</a>
-<a href="#shop" data-category="Premium">Premium shoes</a>
+<a href="#categories" data-collections-home>Collections</a><a href="#shop" data-open-collection="shop" aria-controls="shop" aria-expanded="false">Footwear</a><a href="#clothing-collection" data-open-collection="clothing-collection" aria-controls="clothing-collection" aria-expanded="false">Clothing</a><a href="#watches-collection" data-open-collection="watches-collection" aria-controls="watches-collection" aria-expanded="false">Watches</a><a href="#accessories-collection" data-open-collection="accessories-collection" aria-controls="accessories-collection" aria-expanded="false">Accessories</a>
+
+
 <a href="#add-shoes" id="manageNav" hidden>Manage products</a>
 </nav>
 
@@ -780,13 +879,13 @@ onclick="document.getElementById('add-shoes').scrollIntoView({behavior:'smooth'}
 Manage products
 </button>
 
-<button class="bag" id="openCart">
-Bag (<span id="count">0</span>)
+<button class="bag" id="openCart" aria-label="Open shopping bag">
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-word">Bag</span><span id="count">0</span>
 </button>
 
 </div>
 </header>
-<nav class="mobile-nav" aria-label="Collections"><a href="#categories">Collections</a><a href="#shop" data-category="All">Footwear</a><a href="#shop" data-category="Simple">Simple</a><a href="#shop" data-category="Premium">Premium</a></nav>
+<nav class="mobile-nav" aria-label="Collections"><a href="#categories" data-collections-home>Collections</a><a href="#shop" data-open-collection="shop" aria-controls="shop" aria-expanded="false">Footwear</a><a href="#clothing-collection" data-open-collection="clothing-collection" aria-controls="clothing-collection" aria-expanded="false">Clothing</a><a href="#watches-collection" data-open-collection="watches-collection" aria-controls="watches-collection" aria-expanded="false">Watches</a><a href="#accessories-collection" data-open-collection="accessories-collection" aria-controls="accessories-collection" aria-expanded="false">Accessories</a></nav>
 
 <main>
 
@@ -804,7 +903,7 @@ FASHION & LIFESTYLE / 2026
 Character that defines existence. Discover footwear today, with clothing, watches and accessories to follow.
 </p>
 
-<a class="hero-cta" href="#shop">
+<a class="hero-cta" href="#shop" data-open-collection="shop" aria-controls="shop" aria-expanded="false">
 Explore footwear ↗
 </a>
 
@@ -819,13 +918,13 @@ Explore footwear ↗
 </section>
 
 <div class="perks">
-<span>Simple shoes ₹1,199</span>
-<span>Premium shoes ₹1,799</span>
+<span>Shop by style</span>
+<span>UK sizes 6–10</span>
 <span>Free delivery</span>
 </div>
 
-<section class="category-edit" id="categories"><div class="category-heading"><span>THE ETHOS EDIT</span><h2>Explore our world.</h2></div><div class="category-grid"><a href="#shop"><span>01 / AVAILABLE</span><strong>Footwear</strong><small>Explore collection ↗</small></a><div><span>02 / COMING SOON</span><strong>Clothing</strong><small>In development</small></div><div><span>03 / COMING SOON</span><strong>Watches</strong><small>In development</small></div><div><span>04 / COMING SOON</span><strong>Accessories</strong><small>In development</small></div></div></section>
-<section class="section" id="shop">
+<section class="category-edit" id="categories"><div class="category-heading"><span>THE ETHOS EDIT</span><h2>Explore our world.</h2></div><div class="category-grid"><a href="#shop" id="openFootwear" data-open-collection="shop" aria-controls="shop" aria-expanded="false"><span>01 / AVAILABLE</span><strong>Footwear</strong><small>Explore collection ↗</small></a><a href="#clothing-collection" data-open-collection="clothing-collection" aria-controls="clothing-collection" aria-expanded="false"><span>02 / COMING SOON</span><strong>Clothing</strong><small>Explore collection ↗</small></a><a href="#watches-collection" data-open-collection="watches-collection" aria-controls="watches-collection" aria-expanded="false"><span>03 / COMING SOON</span><strong>Watches</strong><small>Explore collection ↗</small></a><a href="#accessories-collection" data-open-collection="accessories-collection" aria-controls="accessories-collection" aria-expanded="false"><span>04 / COMING SOON</span><strong>Accessories</strong><small>Explore collection ↗</small></a></div></section>
+<section class="section" id="shop" hidden>
 
 <div class="heading">
 
@@ -834,42 +933,13 @@ Explore footwear ↗
 <h2>The footwear edit.</h2>
 </div>
 
-<p>One fixed price for each collection.</p>
-
-</div>
-
-<div class="price-strip">
-
-<div class="price-box">
-<span>Simple shoes</span>
-<strong>₹1,199</strong>
-</div>
-
-<div class="price-box">
-<span>Premium shoes</span>
-<strong>₹1,799</strong>
-</div>
+<p>Discover footwear for every occasion.</p>
 
 </div>
 
 <div class="toolbar">
 
-<div class="filters" id="filters">
-
-<button class="filter active" data-filter="All">
-All shoes
-</button>
-
-<button class="filter" data-filter="Simple">
-Simple · ₹1,199
-</button>
-
-<button class="filter" data-filter="Premium">
-Premium · ₹1,799
-</button>
-
-</div>
-
+<div class="filters" id="filters"><div class="footwear-tiles"><button type="button" class="filter category-tile" data-filter="Sneakers" aria-pressed="false"><span class="tile-visual"><span class="tile-placeholder">01<small>ETHOS / FOOTWEAR</small></span><img alt="" hidden></span><span class="tile-label">Sneakers<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button><button type="button" class="filter category-tile" data-filter="Casual shoes" aria-pressed="false"><span class="tile-visual"><span class="tile-placeholder">02<small>ETHOS / FOOTWEAR</small></span><img alt="" hidden></span><span class="tile-label">Casual shoes<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button><button type="button" class="filter category-tile" data-filter="Sports shoes" aria-pressed="false"><span class="tile-visual"><span class="tile-placeholder">03<small>ETHOS / FOOTWEAR</small></span><img alt="" hidden></span><span class="tile-label">Sports shoes<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button><button type="button" class="filter category-tile" data-filter="Formal shoes" aria-pressed="false"><span class="tile-visual"><span class="tile-placeholder">04<small>ETHOS / FOOTWEAR</small></span><img alt="" hidden></span><span class="tile-label">Formal shoes<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button><button type="button" class="filter category-tile" data-filter="Boots" aria-pressed="false"><span class="tile-visual"><span class="tile-placeholder">05<small>ETHOS / FOOTWEAR</small></span><img alt="" hidden></span><span class="tile-label">Boots<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button><button type="button" class="filter category-tile" data-filter="Slides &amp; sandals" aria-pressed="false"><span class="tile-visual"><span class="tile-placeholder">06<small>ETHOS / FOOTWEAR</small></span><img alt="" hidden></span><span class="tile-label">Slides &amp; sandals<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button></div><button type="button" class="filter all-filter active" data-filter="All" aria-pressed="true">View all footwear <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
 <input class="search" id="search"
 type="search" placeholder="Search shoes..."
 aria-label="Search shoes">
@@ -882,6 +952,9 @@ aria-label="Search shoes">
 
 </section>
 
+<section class="section future-collection" id="clothing-collection" hidden><div class="heading"><div><div class="eyebrow dark">THE COLLECTION / COMING SOON</div><h2>The clothing edit.</h2></div><p>Our clothing collection is in development.</p></div><div class="future-grid"><div class="future-tile"><span>01 / ETHOS</span><strong>T-shirts</strong><small>Coming soon</small></div><div class="future-tile"><span>02 / ETHOS</span><strong>Shirts</strong><small>Coming soon</small></div><div class="future-tile"><span>03 / ETHOS</span><strong>Hoodies</strong><small>Coming soon</small></div><div class="future-tile"><span>04 / ETHOS</span><strong>Trousers</strong><small>Coming soon</small></div></div><p class="future-note">Products are not available to order yet.</p><a href="#categories" data-collections-home class="collection-back">← All collections</a></section>
+<section class="section future-collection" id="watches-collection" hidden><div class="heading"><div><div class="eyebrow dark">THE COLLECTION / COMING SOON</div><h2>The watches edit.</h2></div><p>Our watches collection is in development.</p></div><div class="future-grid"><div class="future-tile"><span>01 / ETHOS</span><strong>Analog watches</strong><small>Coming soon</small></div><div class="future-tile"><span>02 / ETHOS</span><strong>Digital watches</strong><small>Coming soon</small></div></div><p class="future-note">Products are not available to order yet.</p><a href="#categories" data-collections-home class="collection-back">← All collections</a></section>
+<section class="section future-collection" id="accessories-collection" hidden><div class="heading"><div><div class="eyebrow dark">THE COLLECTION / COMING SOON</div><h2>The accessories edit.</h2></div><p>Our accessories collection is in development.</p></div><div class="future-grid"><div class="future-tile"><span>01 / ETHOS</span><strong>Sunglasses</strong><small>Coming soon</small></div><div class="future-tile"><span>02 / ETHOS</span><strong>Caps</strong><small>Coming soon</small></div><div class="future-tile"><span>03 / ETHOS</span><strong>Bags</strong><small>Coming soon</small></div><div class="future-tile"><span>04 / ETHOS</span><strong>Belts</strong><small>Coming soon</small></div></div><p class="future-note">Products are not available to order yet.</p><a href="#categories" data-collections-home class="collection-back">← All collections</a></section>
 <section class="admin" id="add-shoes" hidden>
 
 <div class="eyebrow dark">STORE OWNER AREA</div>
@@ -937,10 +1010,7 @@ Log out
 
 <label for="shoeType">Shoe category</label>
 
-<select id="shoeType">
-<option value="Simple">Simple — ₹1,199</option>
-<option value="Premium">Premium — ₹1,799</option>
-</select>
+<select id="shoeType"><option value="Sneakers">Sneakers</option><option value="Casual shoes">Casual shoes</option><option value="Sports shoes">Sports shoes</option><option value="Formal shoes">Formal shoes</option><option value="Boots">Boots</option><option value="Slides &amp; sandals">Slides &amp; sandals</option></select><label for="shoePrice">Selling price (₹)</label><input id="shoePrice" type="number" min="1" max="1000000" step="1" required>
 
 </div>
 
@@ -978,12 +1048,12 @@ Blank quantities are unavailable for checkout until configured.
 
 <div class="stat">
 <strong id="simpleProducts">0</strong>
-<small>Simple shoes</small>
+<small>Active products</small>
 </div>
 
 <div class="stat">
 <strong id="premiumProducts">0</strong>
-<small>Premium shoes</small>
+<small>Awaiting classification</small>
 </div>
 
 </div>
@@ -1096,6 +1166,8 @@ const OWNER = "da7ec534-cba5-4714-b0e1-0d48ddb38f72";
 
 const CHECKOUT_URL = "/checkout-preview/checkout.html";
 
+const FOOTWEAR = ['Sneakers', 'Casual shoes', 'Sports shoes', 'Formal shoes', 'Boots', 'Slides & sandals'];
+const displayType = p => FOOTWEAR.includes(p.type) ? p.type : "Other footwear";
 const SIZES = ["6","7","8","9","10"];
 
 const EXTENSIONS = {
@@ -1322,7 +1394,7 @@ function selectedColour(p){
 }
 
 function updateHero(){
-  const p=products.find(p=>p.active && p.type==="Premium" && safeImage(p.image) && getColours(p).some(c=>SIZES.some(size=>available(p,c.name,size)))) || products.find(p=>p.active && safeImage(p.image));
+  const p=products.find(p=>p.active && safeImage(p.image) && getColours(p).some(c=>SIZES.some(size=>available(p,c.name,size)))) || products.find(p=>p.active && safeImage(p.image));
   const img=$("heroProduct");
   if(!p){img.hidden=true;$("heroFallback").hidden=false;$("heroCaption").textContent="Explore the collection";return;}
   img.onload=()=>{img.hidden=false;$("heroFallback").hidden=true;$("heroCaption").textContent=p.name;};
@@ -1333,12 +1405,19 @@ function updateHero(){
 }
 function render(){
   updateHero();
+  document.querySelectorAll('.category-tile').forEach(tile=>{
+    const product=products.find(p=>p.active && displayType(p)===tile.dataset.filter && safeImage(p.image));
+    const img=tile.querySelector('img');
+    img.hidden=!product;
+    if(product){img.onerror=()=>{img.hidden=true;}; const url=safeImage(product.image); if(img.getAttribute('src')!==url)img.src=url;}
+    else img.removeAttribute('src');
+  });
 
   const q=$("search").value.toLowerCase();
 
   const list=products.filter(p=>
     p.active &&
-    (filter==="All"||p.type===filter) &&
+    (filter==="All"||displayType(p)===filter) &&
     p.name.toLowerCase().includes(q)
   );
 
@@ -1358,7 +1437,7 @@ function render(){
     }
 
     <span class="type-label">
-      ${escapeHtml(p.type)}
+      ${escapeHtml(displayType(p))}
     </span>
 
     ${fullySoldOut(p)?
@@ -1374,7 +1453,7 @@ function render(){
 
     <h3>${escapeHtml(p.name)}</h3>
 
-    <small>${escapeHtml(p.type)} shoes</small>
+    <small>${escapeHtml(displayType(p))}</small>
 
     </div>
 
@@ -1430,13 +1509,14 @@ function render(){
 
     :'<div class="empty">No shoes found. Check back soon.</div>';
 
-  $("grid").innerHTML=["Simple","Premium"].filter(type=>filter==="All"||filter===type).map(type=>`
+  $("grid").innerHTML=[...FOOTWEAR,"Other footwear"].filter(type=>(filter==="All"||filter===type)&&(filter!=="All"||list.some(p=>displayType(p)===type))).map(type=>`
     <section class="collection">
-      <h3 class="collection-title">${type} shoes</h3>
-      <div class="collection-products">${renderCards(list.filter(p=>p.type===type))}</div>
+      <h3 class="collection-title">${type}</h3>
+      <div class="collection-products">${renderCards(list.filter(p=>displayType(p)===type))}</div>
     </section>
   `).join("");
 
+  if(!list.length) $("grid").innerHTML='<div class="empty">No shoes found. Check back soon.</div>';
   for(const p of list){
 
     updateSizes(p);
@@ -1597,7 +1677,7 @@ function updateCart(){
     <strong>${escapeHtml(p.name)}</strong>
 
     <small>
-    ${escapeHtml(p.type)} · UK ${escapeHtml(p.size)}
+    ${escapeHtml(displayType(p))} · UK ${escapeHtml(p.size)}
     · ${escapeHtml(p.colour)}
     · ${money(p.price)}
     </small>
@@ -1689,6 +1769,7 @@ function setFilter(value){
     )
   );
 
+  document.querySelectorAll("#filters [data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.filter===filter)));
   render();
 
 }
@@ -1708,6 +1789,15 @@ document.querySelectorAll("[data-category]").forEach(a=>
   )
 
 );
+
+const collectionIds=["shop","clothing-collection","watches-collection","accessories-collection"];
+function showCollection(id){
+  collectionIds.forEach(key=>$(key).hidden=key!==id);
+  document.querySelectorAll('[data-open-collection]').forEach(link=>link.setAttribute('aria-expanded',String(link.dataset.openCollection===id)));
+  requestAnimationFrame(()=>$(id||'categories').scrollIntoView({behavior:'smooth',block:'start'}));
+}
+document.querySelectorAll('[data-open-collection]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();showCollection(link.dataset.openCollection);}));
+document.querySelectorAll('[data-collections-home]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();showCollection(null);}));
 
 $("search").addEventListener("input",render);
 
@@ -2351,6 +2441,8 @@ $("uploadForm").addEventListener("submit",async e=>{
     await requireOwner();
 
     const type=$("shoeType").value;
+    const price=Number($("shoePrice").value);
+    if(!FOOTWEAR.includes(type)||!Number.isSafeInteger(price)||price<1||price>1000000) throw new Error("Choose a category and valid selling price.");
 
     const name=$("shoeName").value.trim()||
       type+" Shoe "+(
@@ -2372,6 +2464,7 @@ $("uploadForm").addEventListener("submit",async e=>{
       name,
 
       category:type,
+      price,
 
       image_url:colours[0].image,
 
@@ -2425,10 +2518,10 @@ function renderInventory(){
   $("totalProducts").textContent=products.length;
 
   $("simpleProducts").textContent=
-    products.filter(p=>p.type==="Simple").length;
+    products.filter(p=>p.active).length;
 
   $("premiumProducts").textContent=
-    products.filter(p=>p.type==="Premium").length;
+    products.filter(p=>!FOOTWEAR.includes(p.type)).length;
 
   const container=$("inventoryList");
 
@@ -2460,7 +2553,7 @@ function renderInventory(){
 
       element("h3",p.name),
 
-      element("p",p.type+" · "+money(p.price)),
+      element("p",displayType(p)+" · "+money(p.price)),
 
       element("p",p.active?"Active":"Hidden")
 
@@ -2484,6 +2577,13 @@ function renderInventory(){
 
     form.append(nameLabel);
 
+    const categoryLabel=element("label","Footwear category");
+    const categoryInput=document.createElement("select");
+    if(!FOOTWEAR.includes(p.type)) categoryInput.append(new Option("Other footwear — classify later",p.type));
+    FOOTWEAR.forEach(c=>categoryInput.append(new Option(c,c)));
+    categoryInput.value=p.type; categoryLabel.append(categoryInput); form.append(categoryLabel);
+    const priceLabel=element("label","Selling price (₹)");
+    const priceInput=document.createElement("input"); priceInput.type="number"; priceInput.min="1"; priceInput.max="1000000"; priceInput.step="1"; priceInput.required=true; priceInput.value=p.price; priceLabel.append(priceInput); form.append(priceLabel);
     const statusLabel=element("label","Product visibility");
 
     const visibility=document.createElement("select");
@@ -2636,6 +2736,8 @@ function renderInventory(){
 
         }
 
+        const price=Number(priceInput.value);
+        if(!Number.isSafeInteger(price)||price<1||price>1000000) throw new Error("Enter a valid selling price.");
         const names=variantEditors.map(v=>
           v.name.value.trim()
         );
@@ -2724,6 +2826,8 @@ function renderInventory(){
           .update({
 
             name,
+            category:categoryInput.value,
+            price,
 
             colours,
 
